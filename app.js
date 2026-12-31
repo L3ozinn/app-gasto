@@ -335,3 +335,28 @@ $("arqnota").onchange = () => {
   img.src = URL.createObjectURL(arquivo);
   $("arqnota").value = "";
 };
+
+// Nome do perfil: toque no nome para mudar
+function mostrarNome(nome) {
+  $("nome").textContent = nome;
+  // sem foto, o círculo mostra a primeira letra do nome
+  if (!$("foto").style.backgroundImage) {
+    $("foto").textContent = nome.charAt(0).toUpperCase();
+  }
+}
+
+try {
+  const salvo = localStorage.getItem("nome");
+  if (salvo) mostrarNome(salvo);
+} catch (e) {}
+
+$("nome").onclick = () => {
+  const novo = (prompt("Qual é o seu nome?", $("nome").textContent) || "").trim();
+  if (!novo) return; // cancelou ou deixou vazio
+  mostrarNome(novo);
+  try {
+    localStorage.setItem("nome", novo);
+  } catch (e) {
+    $("msg").textContent = "Não foi possível salvar o nome.";
+  }
+};
