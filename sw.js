@@ -1,4 +1,4 @@
-const C = "gastos-v5";
+const C = "gastos-v6";
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches
@@ -18,6 +18,7 @@ self.addEventListener("install", (e) =>
 // tenta a internet primeiro; sem conexão, usa a cópia salva
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  if (new URL(e.request.url).pathname === "/nota") return; // nota nunca vem do cache
   e.respondWith(
     fetch(e.request, { cache: "no-cache" })
       .then((r) => {

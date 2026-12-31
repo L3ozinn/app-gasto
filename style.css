@@ -223,3 +223,8 @@ li button.icone {
   display: grid;
   place-items: center;
 }
+
+button.discreto {
+  background: none;
+  color: #a18cff;
+}

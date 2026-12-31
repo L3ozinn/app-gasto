@@ -20,7 +20,10 @@
 <div class="card"><p id="desde">Total geral</p><b id="geral"></b></div>
 <div class="dois"><div class="card"><p>Anotações</p><b id="qtd"></b></div><div class="card"><p>Maior gasto</p><b id="maior"></b></div></div>
 <div class="card"><p>Últimos gastos</p><ul id="ultimos"></ul></div>
-<button disabled>Nota fiscal (em breve)</button>
+<button type="button" id="nota">Ler nota fiscal</button>
+<input type="file" id="arqnota" accept="image/*" capture="environment" hidden>
+<button type="button" id="colar" class="discreto">Colar link da nota</button>
+<div id="caixalink" class="card" hidden><label>Link do QR Code<input id="link" inputmode="url"></label><button type="button" class="main" id="buscar">Buscar nota</button></div>
 </section>
 <section id="form" hidden>
 <h2>Novo gasto</h2>
@@ -47,6 +50,7 @@
 <nav class="abas">
 <button data-t="home">Início</button><button data-t="form">Anotar</button><button data-t="hist">Histórico</button><button data-t="bkp">Backup</button>
 </nav>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

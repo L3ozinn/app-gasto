@@ -168,9 +168,13 @@ $("novo").onclick = () => {
   ir("form");
 };
 $("exp").onclick = async () => {
-  const f = new File([JSON.stringify(itens)], "backup-gastos-" + hoje() + ".json", {
-    type: "application/json",
-  });
+  const f = new File(
+    [JSON.stringify(itens)],
+    "backup-gastos-" + hoje() + ".json",
+    {
+      type: "application/json",
+    },
+  );
   // no celular usa o compartilhamento; no computador (ou se falhar) baixa o arquivo
   const celular = matchMedia("(pointer: coarse)").matches;
   if (celular && navigator.canShare && navigator.canShare({ files: [f] })) {
@@ -277,4 +281,57 @@ $("arqfoto").onchange = () => {
     ($("msg").textContent = "Não consegui abrir essa imagem.");
   img.src = URL.createObjectURL(arquivo);
   $("arqfoto").value = "";
+};
+
+// Nota fiscal: troque pelo endereço do backend depois de publicá-lo
+const BACKEND = "http://127.0.0.1:5000";
+
+async function buscarNota(link) {
+  $("msg").textContent = "Buscando a nota...";
+  try {
+    const r = await fetch(BACKEND + "/nota?url=" + encodeURIComponent(link));
+    const nota = await r.json();
+    if (!r.ok) throw new Error(nota.erro);
+    // preenche o formulário para ela conferir antes de salvar
+    limpar();
+    ir("form");
+    if (nota.total) $("v").value = nota.total.toFixed(2).replace(".", ",");
+    $("d").value = nota.mercado || "Mercado";
+    if (nota.data) $("dt").value = nota.data;
+    $("msg").textContent = "Confira os dados e toque em Salvar.";
+  } catch (e) {
+    $("msg").textContent = "Não consegui ler a nota. Anote o gasto à mão.";
+  }
+}
+
+$("nota").onclick = () => $("arqnota").click();
+$("colar").onclick = () => ($("caixalink").hidden = !$("caixalink").hidden);
+$("buscar").onclick = () => buscarNota($("link").value.trim());
+
+// lê o QR Code a partir da foto tirada
+$("arqnota").onchange = () => {
+  const arquivo = $("arqnota").files[0];
+  if (!arquivo) return;
+  const img = new Image();
+  img.onload = () => {
+    let qr = null;
+    for (const max of [1600, 1000, 600]) {
+      const escala = Math.min(1, max / Math.max(img.width, img.height));
+      const tela = document.createElement("canvas");
+      tela.width = Math.round(img.width * escala);
+      tela.height = Math.round(img.height * escala);
+      const ctx = tela.getContext("2d");
+      ctx.drawImage(img, 0, 0, tela.width, tela.height);
+      const dados = ctx.getImageData(0, 0, tela.width, tela.height);
+      qr = window.jsQR && jsQR(dados.data, tela.width, tela.height);
+      if (qr) break;
+    }
+    URL.revokeObjectURL(img.src);
+    if (qr) buscarNota(qr.data);
+    else
+      $("msg").textContent =
+        "Não achei o QR Code. Tire a foto mais de perto e com luz.";
+  };
+  img.src = URL.createObjectURL(arquivo);
+  $("arqnota").value = "";
 };
