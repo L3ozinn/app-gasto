@@ -284,7 +284,7 @@ $("arqfoto").onchange = () => {
 };
 
 // Nota fiscal: troque pelo endereço do backend depois de publicá-lo
-const BACKEND = "http://127.0.0.1:5000";
+const BACKEND = "https://nota-fiscal-omega.vercel.app";
 
 async function buscarNota(link) {
   $("msg").textContent = "Buscando a nota...";
