@@ -1,56 +1,95 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gastos da Ana</title>
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icone.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Gastos">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Gastos da Ana</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icone.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Gastos">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap"
+        rel="stylesheet">
+    <meta name="theme-color" content="#000000">
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-<main>
-<section id="home">
-<div class="topo"><button type="button" class="avatar" id="foto" aria-label="Escolher foto">A</button><input type="file" id="arqfoto" accept="image/*" hidden><h1 id="nome" title="Tocar para mudar o nome">Ana</h1></div>
-<div class="card"><p>Gasto em <span id="mes"></span></p><p id="total"></p><button class="main" id="novo">Anotar gasto</button></div>
-<div class="card"><p id="desde">Total geral</p><b id="geral"></b></div>
-<div class="dois"><div class="card"><p>Anotações</p><b id="qtd"></b></div><div class="card"><p>Maior gasto</p><b id="maior"></b></div></div>
-<div class="card"><p>Últimos gastos</p><ul id="ultimos"></ul></div>
-<button type="button" id="nota">Ler nota fiscal</button>
-<input type="file" id="arqnota" accept="image/*" capture="environment" hidden>
-<button type="button" id="colar" class="discreto">Colar link da nota</button>
-<div id="caixalink" class="card" hidden><label>Link do QR Code<input id="link" inputmode="url"></label><button type="button" class="main" id="buscar">Buscar nota</button></div>
-</section>
-<section id="form" hidden>
-<h2>Novo gasto</h2>
-<form id="f" class="card"><section>
-<label>Valor (R$)<input id="v" inputmode="decimal" placeholder="200,00" required></label>
-<label>O que foi?<input id="d" placeholder="Mercado" required></label>
-<label>Data<input id="dt" type="date" required></label>
-<button class="main" id="save">Salvar</button>
-</section></form>
-</section>
-<section id="hist" hidden>
-<nav><button id="prev" aria-label="Mês anterior">‹</button><h2 id="hmes"></h2><button id="next" aria-label="Próximo mês">›</button></nav>
-<p id="htotal"></p>
-<div class="card"><ul id="list"></ul></div>
-</section>
-<section id="bkp" hidden>
-<h2>Backup</h2>
-<div class="card"><section><p>Guarde uma cópia dos seus gastos de vez em quando.</p>
-<button class="main" id="exp">Salvar backup</button><button id="imp">Restaurar backup</button></section></div>
-<input type="file" id="arq" accept=".json,application/json" hidden>
-</section>
-<p id="msg" role="status"></p>
-</main>
-<nav class="abas">
-<button data-t="home">Início</button><button data-t="form">Anotar</button><button data-t="hist">Histórico</button><button data-t="bkp">Backup</button>
-</nav>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
-<script src="app.js"></script>
+    <main>
+        <section id="home">
+            <div class="topo"><button type="button" class="avatar" id="foto" aria-label="Escolher foto">A</button><input
+                    type="file" id="arqfoto" accept="image/*" hidden>
+                <div class="linha-nome">
+                    <h1 id="nome">Ana</h1>
+                    <input id="novonome" maxlength="20" aria-label="Seu nome" hidden>
+                    <button type="button" id="editnome" aria-label="Editar nome"></button>
+                </div>
+            </div>
+            <div class="card">
+                <p>Gasto em <span id="mes"></span></p>
+                <p id="total"></p><button class="main" id="novo">Anotar gasto</button>
+            </div>
+            <div class="card">
+                <p id="desde">Total geral</p><b id="geral"></b>
+            </div>
+            <div class="dois">
+                <div class="card">
+                    <p>Anotações</p><b id="qtd"></b>
+                </div>
+                <div class="card">
+                    <p>Maior gasto</p><b id="maior"></b>
+                </div>
+            </div>
+            <div class="card">
+                <p>Últimos gastos</p>
+                <ul id="ultimos"></ul>
+            </div>
+            <button type="button" id="nota">Ler nota fiscal</button>
+            <input type="file" id="arqnota" accept="image/*" capture="environment" hidden>
+            <button type="button" id="colar" class="discreto">Colar link da nota</button>
+            <div id="caixalink" class="card" hidden><label>Link do QR Code<input id="link"
+                        inputmode="url"></label><button type="button" class="main" id="buscar">Buscar nota</button>
+            </div>
+        </section>
+        <section id="form" hidden>
+            <h2>Novo gasto</h2>
+            <form id="f" class="card">
+                <section>
+                    <label>Valor (R$)<input id="v" inputmode="decimal" placeholder="200,00" required></label>
+                    <label>O que foi?<input id="d" placeholder="Mercado" required></label>
+                    <label>Data<input id="dt" type="date" required></label>
+                    <button class="main" id="save">Salvar</button>
+                </section>
+            </form>
+        </section>
+        <section id="hist" hidden>
+            <nav><button id="prev" aria-label="Mês anterior">‹</button>
+                <h2 id="hmes"></h2><button id="next" aria-label="Próximo mês">›</button>
+            </nav>
+            <p id="htotal"></p>
+            <div class="card">
+                <ul id="list"></ul>
+            </div>
+        </section>
+        <section id="bkp" hidden>
+            <h2>Backup</h2>
+            <div class="card">
+                <section>
+                    <p>Guarde uma cópia dos seus gastos de vez em quando.</p>
+                    <button class="main" id="exp">Salvar backup</button><button id="imp">Restaurar backup</button>
+                </section>
+            </div>
+            <input type="file" id="arq" accept=".json,application/json" hidden>
+        </section>
+        <p id="msg" role="status"></p>
+    </main>
+    <nav class="abas">
+        <button data-t="home">Início</button><button data-t="form">Anotar</button><button
+            data-t="hist">Histórico</button><button data-t="bkp">Backup</button>
+    </nav>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="app.js"></script>
 </body>
+
 </html>

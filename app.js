@@ -336,27 +336,42 @@ $("arqnota").onchange = () => {
   $("arqnota").value = "";
 };
 
-// Nome do perfil: toque no nome para mudar
+// Nome do perfil
 function mostrarNome(nome) {
   $("nome").textContent = nome;
-  // sem foto, o círculo mostra a primeira letra do nome
-  if (!$("foto").style.backgroundImage) {
-    $("foto").textContent = nome.charAt(0).toUpperCase();
-  }
+  // sem foto, o círculo mostra a primeira letra
+  if (!$("foto").style.backgroundImage) $("foto").textContent = nome.charAt(0).toUpperCase();
 }
-
+function modoEdicao(ligado) {
+  $("nome").hidden = ligado;
+  $("novonome").hidden = !ligado;
+  $("editnome").innerHTML = ligado ? ICONES.confirmar : ICONES.editar;
+  $("editnome").setAttribute("aria-label", ligado ? "Salvar nome" : "Editar nome");
+}
+$("editnome").onclick = () => {
+  if ($("novonome").hidden) {
+    $("novonome").value = $("nome").textContent;
+    modoEdicao(true);
+    $("novonome").focus();
+    return;
+  }
+  const novo = $("novonome").value.trim();
+  if (novo) {
+    mostrarNome(novo);
+    try {
+      localStorage.setItem("nome", novo);
+    } catch (e) {
+      $("msg").textContent = "Não foi possível salvar o nome.";
+    }
+  }
+  modoEdicao(false);
+};
+$("novonome").onkeydown = (e) => {
+  if (e.key === "Enter") $("editnome").click();
+  if (e.key === "Escape") modoEdicao(false);
+};
+modoEdicao(false);
 try {
   const salvo = localStorage.getItem("nome");
   if (salvo) mostrarNome(salvo);
 } catch (e) {}
-
-$("nome").onclick = () => {
-  const novo = (prompt("Qual é o seu nome?", $("nome").textContent) || "").trim();
-  if (!novo) return; // cancelou ou deixou vazio
-  mostrarNome(novo);
-  try {
-    localStorage.setItem("nome", novo);
-  } catch (e) {
-    $("msg").textContent = "Não foi possível salvar o nome.";
-  }
-};
