@@ -8,65 +8,78 @@
 <link rel="apple-touch-icon" href="icone.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gastos">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#000000">
 <style>
-:root{--bg:#f3f7f6;--card:#fff;--ink:#17332f;--soft:#56706b;--line:#cfe0dc;--acc:#0f7864;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10201d;--card:#18302b;--ink:#e8f3f0;--soft:#9dbab3;--line:#2c4a43;--acc:#5fd0b4;--on:#08201a;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#10201d;--card:#18302b;--ink:#e8f3f0;--soft:#9dbab3;--line:#2c4a43;--acc:#5fd0b4;--on:#08201a;color-scheme:dark}
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:#000}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.4 Nunito,system-ui,sans-serif}
-main{max-width:460px;margin:auto;padding:20px}
-nav{display:flex;justify-content:space-between;align-items:center}
-h1{font-size:1.2rem;margin:0;text-transform:capitalize}
-#total{font-size:2.8rem;font-weight:800;text-align:center;margin:12px 0 20px;overflow-wrap:anywhere}
-button,input{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;min-height:48px}
-input{width:100%;min-width:0}
-label{display:block;margin-bottom:10px;color:var(--soft)}
-.main{width:100%;background:var(--acc);color:var(--on);border:0;font-weight:800}
-ul{list-style:none;padding:0}
-li{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
-li div{flex:1;min-width:0;overflow-wrap:anywhere}
-small{display:block;color:var(--soft)}
-li button{padding:6px 10px;font-size:.85rem}
-#msg{color:var(--soft);text-align:center}
-section{display:flex;flex-direction:column;gap:14px}
+body{margin:0;background:#000;color:#fff;font:500 16px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+main{max-width:440px;margin:auto;padding:20px 16px 120px}
+section{display:flex;flex-direction:column;gap:12px}
 [hidden]{display:none!important}
-#home{min-height:80vh;justify-content:center}
-.resumo{text-align:center;margin-bottom:40px}
-.resumo p{margin:16px 0 0;color:var(--soft)}
-.resumo #total{color:var(--ink);margin:0}
-.link{background:none;border:0;color:var(--acc);font-weight:800}
-.voltar{align-self:flex-start;padding-left:0}
-h2{font-size:1.2rem;margin:0;text-transform:capitalize}
-#htotal{text-align:center;font-weight:800}
-button:disabled{opacity:.55}
+button,input{font:inherit;font-weight:700;color:#fff;background:#2a2a2e;border:0;border-radius:16px;min-height:50px;padding:12px 16px}
+input{width:100%;min-width:0;margin-top:6px}
+label{display:block;color:#9b9ba3}
+button:disabled{opacity:.5}
+:focus-visible{outline:3px solid #a18cff}
+.main{background:#8b6cf6}
+.card{background:#17171a;border-radius:24px;padding:20px}
+.card p{margin:0;color:#9b9ba3}
+#total{color:#fff;font-size:2.6rem;font-weight:800;margin-bottom:14px!important;overflow-wrap:anywhere}
+.card button{width:100%}
+.topo{text-align:center}
+.avatar{width:84px;height:84px;margin:auto;border-radius:50%;background:#8b6cf6;display:grid;place-items:center;font-size:2.2rem;font-weight:800}
+h1,h2{margin:6px 0;font-size:1.3rem;text-transform:capitalize}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dois b{display:block;font-size:1.15rem;overflow-wrap:anywhere}
+ul{list-style:none;padding:0;margin:0}
+li{display:flex;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #2a2a2e}
+li:last-child{border:0}
+li div{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+small{display:block;color:#9b9ba3;font-weight:500}
+li button{min-height:40px;padding:6px 10px;font-size:.75rem}
+nav{display:flex;justify-content:space-between;align-items:center}
+#htotal{text-align:center;font-size:1.6rem;font-weight:800;margin:0}
+.abas{position:fixed;left:16px;right:16px;bottom:0;margin:0 auto calc(14px + env(safe-area-inset-bottom,0px));max-width:400px;background:#fff;border-radius:40px;padding:8px;gap:4px}
+.abas button{flex:1;background:none;color:#222;font-size:.8rem;border-radius:30px;padding:8px 2px}
+.abas button[aria-current]{background:#8b6cf6;color:#fff}
+#msg{text-align:center;color:#a18cff}
 </style>
 </head>
 <body>
 <main>
 <section id="home">
-<div class="resumo"><h1 id="mes"></h1><p>Você gastou</p><p id="total"></p></div>
-<button class="main" id="novo">Anotar gasto</button>
+<div class="topo"><div class="avatar">A</div><h1>Ana</h1></div>
+<div class="card"><p>Gasto em <span id="mes"></span></p><p id="total"></p><button class="main" id="novo">Anotar gasto</button></div>
+<div class="dois"><div class="card"><p>Anotações</p><b id="qtd"></b></div><div class="card"><p>Maior gasto</p><b id="maior"></b></div></div>
+<div class="card"><p>Últimos gastos</p><ul id="ultimos"></ul></div>
 <button disabled>Nota fiscal (em breve)</button>
-<button class="link" id="verh">Ver histórico</button>
 </section>
 <section id="form" hidden>
-<button class="link voltar">Voltar</button>
-<form id="f">
-<label>Quanto foi? (R$)<input id="v" inputmode="decimal" placeholder="200,00" required></label>
-<label>Com o quê?<input id="d" placeholder="Mercado" required></label>
-<label>Quando?<input id="dt" type="date" required></label>
+<h2>Novo gasto</h2>
+<form id="f" class="card"><section>
+<label>Valor (R$)<input id="v" inputmode="decimal" placeholder="200,00" required></label>
+<label>O que foi?<input id="d" placeholder="Mercado" required></label>
+<label>Data<input id="dt" type="date" required></label>
 <button class="main" id="save">Salvar</button>
-</form>
+</section></form>
 </section>
 <section id="hist" hidden>
-<button class="link voltar">Voltar</button>
 <nav><button id="prev" aria-label="Mês anterior">‹</button><h2 id="hmes"></h2><button id="next" aria-label="Próximo mês">›</button></nav>
 <p id="htotal"></p>
-<ul id="list"></ul>
+<div class="card"><ul id="list"></ul></div>
+</section>
+<section id="bkp" hidden>
+<h2>Backup</h2>
+<div class="card"><section><p>Guarde uma cópia dos seus gastos de vez em quando.</p>
+<button class="main" id="exp">Salvar backup</button><button id="imp">Restaurar backup</button></section></div>
+<input type="file" id="arq" accept=".json,application/json" hidden>
 </section>
 <p id="msg" role="status"></p>
 </main>
+<nav class="abas">
+<button data-t="home">Início</button><button data-t="form">Anotar</button><button data-t="hist">Histórico</button><button data-t="bkp">Backup</button>
+</nav>
 <script>
 const $=id=>document.getElementById(id),brl=c=>(c/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const hoje=()=>{const n=new Date();return new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
@@ -74,13 +87,18 @@ let itens=[],mes=hoje().slice(0,7),editando=null,apagar=null;
 try{itens=JSON.parse(localStorage.getItem('gastos'))||[]}catch(e){}
 function gravar(){try{localStorage.setItem('gastos',JSON.stringify(itens))}catch(e){$('msg').textContent='Não foi possível salvar neste aparelho.'}}
 function botao(t,fn){const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;return b}
-function ir(t){for(const x of['home','form','hist'])$(x).hidden=x!==t;apagar=null;$('msg').textContent='';scrollTo(0,0)}
+function ir(t){for(const x of['home','form','hist','bkp'])$(x).hidden=x!==t;apagar=null;document.querySelectorAll('.abas button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.t===t));$('msg').textContent='';scrollTo(0,0)}
 function tela(){
 const[a,m]=mes.split('-');
 const nome=(y,n)=>new Date(y,n-1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
 const atual=hoje().slice(0,7);
 $('mes').textContent=nome(...atual.split('-'));
-$('total').textContent=brl(itens.filter(i=>i.data.startsWith(atual)).reduce((s,i)=>s+i.c,0));
+const doMes=itens.filter(i=>i.data.startsWith(atual));
+$('total').textContent=brl(doMes.reduce((s,i)=>s+i.c,0));
+$('qtd').textContent=doMes.length;
+$('maior').textContent=brl(doMes.reduce((x,i)=>Math.max(x,i.c),0));
+$('ultimos').replaceChildren(...[...itens].sort((x,y)=>y.data.localeCompare(x.data)||y.id-x.id).slice(0,3).map(i=>{const li=document.createElement('li'),d=document.createElement('div'),s=document.createElement('small');d.textContent=i.desc;s.textContent=i.data.split('-').reverse().join('/');d.append(s);li.append(d,brl(i.c));return li}));
+if(!itens.length)$('ultimos').textContent='Nada anotado ainda.';
 $('hmes').textContent=nome(a,m);
 const l=itens.filter(i=>i.data.startsWith(mes)).sort((x,y)=>y.data.localeCompare(x.data));
 $('htotal').textContent='Total: '+brl(l.reduce((s,i)=>s+i.c,0));
@@ -104,9 +122,22 @@ $('msg').textContent='Gasto salvo.';limpar();tela();ir('home');$('msg').textCont
 function mudar(n){const[a,m]=mes.split('-').map(Number),d=new Date(a,m-1+n);mes=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');apagar=null;tela()}
 $('prev').onclick=()=>mudar(-1);$('next').onclick=()=>mudar(1);
 $('novo').onclick=()=>{limpar();ir('form')};
-$('verh').onclick=()=>{mes=hoje().slice(0,7);tela();ir('hist')};
-document.querySelectorAll('.voltar').forEach(b=>b.onclick=()=>{limpar();ir('home')});
-limpar();tela();
+$('exp').onclick=async()=>{
+const f=new File([JSON.stringify(itens)],'backup-gastos-'+hoje()+'.json',{type:'application/json'});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){}return}
+const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()};
+$('imp').onclick=()=>$('arq').click();
+$('arq').onchange=async()=>{
+try{
+const l=JSON.parse(await $('arq').files[0].text());
+if(!Array.isArray(l)||!l.every(i=>i&&i.id&&Number.isInteger(i.c)&&typeof i.desc==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(i.data)))throw 0;
+const ids=new Set(itens.map(i=>i.id));
+itens=itens.concat(l.filter(i=>!ids.has(i.id)));tela();$('msg').textContent='Backup restaurado.';gravar();
+}catch(e){$('msg').textContent='Esse arquivo não é um backup válido.'}
+$('arq').value=''};
+document.querySelectorAll('.abas button').forEach(b=>b.onclick=()=>{limpar();mes=hoje().slice(0,7);tela();ir(b.dataset.t)});
+$('novo').onclick=()=>{limpar();ir('form')};
+limpar();tela();ir('home');
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
