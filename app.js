@@ -19,10 +19,20 @@ function gravar() {
     $("msg").textContent = "Não foi possível salvar neste aparelho.";
   }
 }
-function botao(t, fn) {
+const svg = (d) =>
+  `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICONES = {
+  editar: svg("M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"),
+  apagar: svg("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"),
+  confirmar: svg("M5 12l5 5L20 7"),
+};
+function botao(nome, icone, fn) {
   const b = document.createElement("button");
   b.type = "button";
-  b.textContent = t;
+  b.className = "icone";
+  b.setAttribute("aria-label", nome);
+  b.title = nome;
+  b.innerHTML = icone;
   b.onclick = fn;
   return b;
 }
@@ -63,6 +73,11 @@ function tela() {
         return li;
       }),
   );
+  $("geral").textContent = brl(itens.reduce((s, i) => s + i.c, 0));
+  const primeiro = itens.map((i) => i.data).sort()[0];
+  $("desde").textContent = primeiro
+    ? "Total desde " + primeiro.split("-").reverse().join("/")
+    : "Total geral";
   if (!itens.length) $("ultimos").textContent = "Nada anotado ainda.";
   $("hmes").textContent = nome(a, m);
   const l = itens
@@ -79,22 +94,26 @@ function tela() {
       div.append(s);
       li.append(
         div,
-        botao("Editar", () => {
+        botao("Editar", ICONES.editar, () => {
           editando = i.id;
           $("v").value = (i.c / 100).toFixed(2).replace(".", ",");
           $("d").value = i.desc;
           $("dt").value = i.data;
           ir("form");
         }),
-        botao(apagar === i.id ? "Confirmar" : "Apagar", () => {
-          if (apagar === i.id) {
-            itens = itens.filter((x) => x.id !== i.id);
-            apagar = null;
-            if (editando === i.id) limpar();
-            gravar();
-          } else apagar = i.id;
-          tela();
-        }),
+        botao(
+          apagar === i.id ? "Confirmar exclusão" : "Apagar",
+          apagar === i.id ? ICONES.confirmar : ICONES.apagar,
+          () => {
+            if (apagar === i.id) {
+              itens = itens.filter((x) => x.id !== i.id);
+              apagar = null;
+              if (editando === i.id) limpar();
+              gravar();
+            } else apagar = i.id;
+            tela();
+          },
+        ),
       );
       return li;
     }),
@@ -208,3 +227,49 @@ limpar();
 tela();
 ir("home");
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+// Foto do perfil: reduzida para 256px e salva só no aparelho
+function mostrarFoto(url) {
+  $("foto").style.backgroundImage = `url(${url})`;
+  $("foto").textContent = "";
+}
+try {
+  const salva = localStorage.getItem("foto");
+  if (salva) mostrarFoto(salva);
+} catch (e) {}
+$("foto").onclick = () => $("arqfoto").click();
+$("arqfoto").onchange = () => {
+  const arquivo = $("arqfoto").files[0];
+  if (!arquivo) return;
+  const img = new Image();
+  img.onload = () => {
+    const tela = document.createElement("canvas");
+    tela.width = tela.height = 256;
+    const lado = Math.min(img.width, img.height);
+    tela
+      .getContext("2d")
+      .drawImage(
+        img,
+        (img.width - lado) / 2,
+        (img.height - lado) / 2,
+        lado,
+        lado,
+        0,
+        0,
+        256,
+        256,
+      );
+    const url = tela.toDataURL("image/jpeg", 0.85);
+    URL.revokeObjectURL(img.src);
+    mostrarFoto(url);
+    try {
+      localStorage.setItem("foto", url);
+    } catch (e) {
+      $("msg").textContent = "Não foi possível salvar a foto.";
+    }
+  };
+  img.onerror = () =>
+    ($("msg").textContent = "Não consegui abrir essa imagem.");
+  img.src = URL.createObjectURL(arquivo);
+  $("arqfoto").value = "";
+};

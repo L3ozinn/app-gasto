@@ -1,4 +1,4 @@
-const C = "gastos-v3";
+const C = "gastos-v4";
 self.addEventListener("install", (e) =>
   e.waitUntil(
     caches
@@ -19,7 +19,7 @@ self.addEventListener("install", (e) =>
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-cache" })
       .then((r) => {
         if (r.ok) {
           const copia = r.clone();

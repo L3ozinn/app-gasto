@@ -205,3 +205,21 @@ body {
 .abas button {
   color: #b9b6c8;
 }
+
+.avatar {
+  padding: 0;
+  border: 0;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+#geral {
+  font-size: 1.5rem;
+}
+li button.icone {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
