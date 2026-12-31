@@ -168,21 +168,26 @@ $("novo").onclick = () => {
   ir("form");
 };
 $("exp").onclick = async () => {
-  const f = new File(
-    [JSON.stringify(itens)],
-    "backup-gastos-" + hoje() + ".json",
-    { type: "application/json" },
-  );
-  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+  const f = new File([JSON.stringify(itens)], "backup-gastos-" + hoje() + ".json", {
+    type: "application/json",
+  });
+  // no celular usa o compartilhamento; no computador (ou se falhar) baixa o arquivo
+  const celular = matchMedia("(pointer: coarse)").matches;
+  if (celular && navigator.canShare && navigator.canShare({ files: [f] })) {
     try {
       await navigator.share({ files: [f] });
-    } catch (e) {}
-    return;
+      return;
+    } catch (e) {
+      if (e.name === "AbortError") return; // a pessoa fechou o compartilhamento
+    }
   }
   const a = document.createElement("a");
   a.href = URL.createObjectURL(f);
   a.download = f.name;
+  document.body.append(a);
   a.click();
+  a.remove();
+  $("msg").textContent = "Backup baixado: " + f.name;
 };
 $("imp").onclick = () => $("arq").click();
 $("arq").onchange = async () => {
