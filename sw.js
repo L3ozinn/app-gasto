@@ -1,5 +1,5 @@
-const C='gastos-v1';
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.json','icone.png']))));
+const C='gastos-v2';
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','style.css','app.js','manifest.json','icone.png']))));
 // tenta a internet primeiro; sem conexão, usa a cópia salva
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
